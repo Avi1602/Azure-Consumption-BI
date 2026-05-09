@@ -5,58 +5,73 @@
 ![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
 ![Azure](https://img.shields.io/badge/Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
 ![DAX](https://img.shields.io/badge/DAX-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)
+![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
 
-An enterprise-grade Business Intelligence platform for Microsoft Azure Consumption data, supporting month-end close activities with automated validation and reporting.
+An enterprise-grade Business Intelligence platform for Azure Consumption data, with integrated incident management automation.
 
 </div>
 
 ---
 
-## ✨ Features
+## 🧩 Components
 
-- **Metric Validation** — Automated validation against source systems for data integrity
-- **RLS Compliance Testing** — User impersonation testing for Row-Level Security compliance
-- **Slicer Audit Automation** — Configurable slicer behavior validation across 10+ production reports
-- **Screenshot Workflows** — Automated report screenshot capture and comparison during refresh cycles
-- **Stakeholder Communication** — Proactive detection of data discrepancies with automated notifications
-- **Month-End Close Support** — End-to-end support for financial close activities
+### 📊 BI Platform
+- Metric validation against source systems for data integrity
+- RLS compliance testing with user impersonation
+- Slicer audit automation across 10+ production reports
+- Screenshot workflows for visual regression testing
+- Month-end close support for financial activities
+
+### 🔔 ICM Tracker Tool (`icm-tracker/`)
+Automated daily incident report system that:
+1. Connects to Microsoft IcM Portal using SSO (Playwright + Edge)
+2. Fetches active incidents per team via IcM API with Bearer token auth
+3. Auto-detects and validates auto-generated ICMs against report CSV
+4. Builds professional HTML emails with summary cards & severity-coded tables
+5. Sends via Outlook with configurable scheduling (2x daily via Task Scheduler)
+
+**Key Features:**
+- Fuzzy report matching (exact substring + weighted word matching)
+- Auto-resolve validated ICMs with discussion message posting
+- Multi-team support with per-team incident tables
+- New incident highlighting for daily visibility
 
 ## 🏗️ Architecture
 
-| Component | Technology |
-|:---:|:---|
-| **BI Platform** | Power BI Service |
-| **Data Modeling** | DAX, Power Query (M) |
-| **Cloud** | Azure Pipelines, Azure Data Factory |
-| **Automation** | Python, Playwright |
-| **Validation** | Slicer Audit Tool, MCP Server |
+```
+┌─────────────────────────────────────────────────────────────┐
+│                  Azure Consumption BI Platform                │
+├─────────────────┬─────────────────┬─────────────────────────┤
+│  Power BI       │  ICM Tracker    │   Slicer Audit          │
+│  Reports        │  (Node.js)      │   (Selenium)            │
+├─────────────────┼─────────────────┼─────────────────────────┤
+│  DAX Models     │  Playwright     │   Edge WebDriver        │
+│  Power Query    │  IcM API        │   SharePoint            │
+├─────────────────┴─────────────────┴─────────────────────────┤
+│              Azure Pipelines / Task Scheduler                 │
+└─────────────────────────────────────────────────────────────┘
+```
 
-## 📋 Key Capabilities
+## 🚀 Quick Start — ICM Tracker
 
-### Slicer Audit Tool
-- Configurable slicer behavior validation
-- Automated detection of data discrepancies
-- Report screenshot workflows for visual regression testing
-
-### Metric Validation
-- Cross-system data validation
-- Automated comparison against source of truth
-- Variance detection and alerting
-
-### RLS Compliance
-- User impersonation testing
-- Role-based access verification
-- Security audit reporting
+```bash
+cd icm-tracker/
+cp config.example.json config.json   # Edit with your teams
+npm install                           # Install Playwright
+.\setup.ps1                           # One-click setup
+node fetch-icm-incidents.js           # Run manually
+```
 
 ## 📊 Impact
 
 | Metric | Result |
 |:---:|:---:|
-| Reports Monitored | **10+** production reports |
-| Validation Coverage | **100%** data consistency |
-| Refresh Monitoring | **Daily** automated checks |
+| Reports Monitored | **10+** production |
+| Incidents Tracked | **20+ resolved** |
+| Validation Coverage | **100%** consistency |
+| Refresh Monitoring | **Daily** automated |
 
 ---
 

@@ -1,0 +1,12 @@
+{
+    "recipients": "your-email@company.com;teammate@company.com",
+    "teams": [
+        { "name": "Your Team 1", "teamId": 100001 },
+        { "name": "Your Team 2", "teamId": 100002 }
+    ],
+    "schedule": "09:00",
+    "scheduleAfternoon": "16:00",
+    "orgName": "Your Org Name",
+    "projectName": "",
+    "icmPortalLink": "https://portal.microsofticm.com/imp/v3/incidents/search/advanced"
+}

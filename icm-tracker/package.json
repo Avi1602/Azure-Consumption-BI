@@ -1,0 +1,13 @@
+{
+    "name": "icm-tracker-tool",
+    "version": "1.0.0",
+    "description": "IcM Daily Status Email Automation - Playwright-based incident fetcher with auto-validation",
+    "private": true,
+    "scripts": {
+        "fetch": "node fetch-icm-incidents.js",
+        "test": "node fetch-icm-incidents.js --mock sample-data.json"
+    },
+    "dependencies": {
+        "playwright": "^1.58.0"
+    }
+}

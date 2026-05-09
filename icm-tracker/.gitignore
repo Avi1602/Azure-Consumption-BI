@@ -1,0 +1,6 @@
+node_modules/
+output/
+logs/
+config.json
+*.exe
+EdgePlaywright/
